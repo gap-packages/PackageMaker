@@ -1,9 +1,14 @@
 This file describes changes in the PackageMaker package.
 
-## Unreleased
+## 1.1.0 (2026-12-11)
 
-  - The generated `/doc/title.xml` is ignored 
-  - Add `CHANGES.md` to package scaffold.
+  - Ask for the GitHub username of each person and record it in
+    `PackageInfo.g`
+  - Add `CHANGES.md` to newly generated packages
+  - Add the generated `doc/title.xml` to `.gitignore` of newly
+    generated packages
+  - Fix a typo in the GPL license notice of newly generated packages
+  - Fix the installation command in the README
 
 ## 1.0.2 (2026-07-13)
 
