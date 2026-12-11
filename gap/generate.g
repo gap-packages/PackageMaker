@@ -30,12 +30,11 @@ BindGlobal( "CopyTemplate", function (template, outfile, subst)
     CloseStream(in_stream);
 end);
 
-# Order of the fields of a person record in PackageInfo.g, as in GAP's
-# documentation. RecNames order depends on which PackageInfo.g files GAP
-# read first, so it cannot be used.
+# Order of the fields of a person record in PackageInfo.g. RecNames order
+# depends on which PackageInfo.g files GAP read first, so it cannot be used.
 BindGlobal( "PKGMKR_PERSON_KEYS_ORDER",
-    [ "LastName", "FirstNames", "IsAuthor", "IsMaintainer", "Email",
-      "WWWHome", "GitHubUsername", "PostalAddress", "Place", "Institution" ] );
+    [ "FirstNames", "LastName", "WWWHome", "Email", "GitHubUsername",
+      "IsAuthor", "IsMaintainer", "PostalAddress", "Place", "Institution" ] );
 
 # The record names of r: those in PKGMKR_PERSON_KEYS_ORDER in that order,
 # then any others sorted.
