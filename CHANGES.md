@@ -1,5 +1,11 @@
 This file describes changes in the PackageMaker package.
 
+## 1.1.1 (2026-12-11)
+
+  - Write the fields of each person in `PackageInfo.g` in a fixed order;
+    it used to depend on the installed packages, which also made the
+    package tests fail in the GAP package distribution
+
 ## 1.1.0 (2026-12-11)
 
   - Ask for the GitHub username of each person and record it in

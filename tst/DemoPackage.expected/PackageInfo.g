@@ -16,14 +16,14 @@ License := "GPL-2.0-or-later",
 
 Persons := [
   rec(
-    FirstNames := "Demo",
     LastName := "Maintainer",
-    WWWHome := "https://example.invalid/~demo",
-    Email := "demo@example.invalid",
+    FirstNames := "Demo",
     IsAuthor := true,
     IsMaintainer := true,
-    PostalAddress := "123 Test Street\n12345 Test City",
+    Email := "demo@example.invalid",
+    WWWHome := "https://example.invalid/~demo",
     GitHubUsername := "demo-user",
+    PostalAddress := "123 Test Street\n12345 Test City",
     Place := "Test City",
     Institution := "PackageMaker Test Suite",
   ),

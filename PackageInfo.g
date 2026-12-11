@@ -10,7 +10,7 @@ SetPackageInfo( rec(
 
 PackageName := "PackageMaker",
 Subtitle := "A GAP package for creating new GAP packages",
-Version := "1.1.0",
+Version := "1.1.1",
 Date := "11/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 

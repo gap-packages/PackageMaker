@@ -30,6 +30,22 @@ BindGlobal( "CopyTemplate", function (template, outfile, subst)
     CloseStream(in_stream);
 end);
 
+# Order of the fields of a person record in PackageInfo.g, as in GAP's
+# documentation. RecNames order depends on which PackageInfo.g files GAP
+# read first, so it cannot be used.
+BindGlobal( "PKGMKR_PERSON_KEYS_ORDER",
+    [ "LastName", "FirstNames", "IsAuthor", "IsMaintainer", "Email",
+      "WWWHome", "GitHubUsername", "PostalAddress", "Place", "Institution" ] );
+
+# The record names of r: those in PKGMKR_PERSON_KEYS_ORDER in that order,
+# then any others sorted.
+BindGlobal( "PKGMKR_OrderedRecNames", function( r )
+    local names;
+    names := Filtered( PKGMKR_PERSON_KEYS_ORDER, key -> IsBound( r.(key) ) );
+    Append( names, Difference( RecNames( r ), names ) );
+    return names;
+end );
+
 BindGlobal( "TranslateTemplate", function (template, outfile, subst)
     local out_stream, in_stream, line, pos, end_pos, key, val, i, tmp, c;
 
@@ -73,7 +89,7 @@ BindGlobal( "TranslateTemplate", function (template, outfile, subst)
                     PrintTo( out_stream, "[\n" );
                     for i in [1..Length(val)] do
                         PrintTo( out_stream, "  rec(\n" );
-                        for key in RecNames(val[i]) do
+                        for key in PKGMKR_OrderedRecNames(val[i]) do
                             tmp := val[i].(key);
                             if tmp = DISABLED_ENTRY then
                                 PrintTo( out_stream, "    #", key, " := TODO,\n");
