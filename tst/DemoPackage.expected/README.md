@@ -1,6 +1,6 @@
 # The GAP package DemoPackage
 
-TODO: add a description of your package; perhaps also instructions how how to
+TODO: add a description of your package; perhaps also instructions how to
 install and use it, resp. where to find out more
 
 
